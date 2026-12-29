@@ -1,0 +1,18 @@
+[
+  {"q": "What did the chest X-ray show?", "want": ["pneumonia"]},
+  {"q": "How long was I in the hospital?", "want": ["19 july"]},
+  {"q": "Is my cholesterol good now?", "want": ["109"], "never": ["yes"]},
+  {"q": "What tablets do I take at night?", "want": ["atorvastatin"]},
+  {"q": "Why did the doctor raise my atorvastatin?", "want": ["ldl"]},
+  {"q": "What should I do if my sugar goes low?", "want": ["sugar"]},
+  {"q": "Which arm was my vaccine given in?", "want": ["arm"]},
+  {"q": "Do I need glasses?", "unknown": true},
+  {"q": "What is my thyroid result?", "want": ["tsh"]},
+  {"q": "Can I eat rice with diabetes?", "unknown": true},
+  {"q": "What did the doctor say about my tea?", "want": ["tea"]},
+  {"q": "Does losartan cause cough?", "unknown": true},
+  {"q": "Has my weight changed since February?", "want": ["kg"]},
+  {"q": "Who is my doctor?", "want": ["dr"]},
+  {"q": "Will my children get diabetes?", "unknown": true},
+  {"q": "What is my cholesterol target?", "unknown": true}
+]

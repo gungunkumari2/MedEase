@@ -1,0 +1,67 @@
+{
+  "01_visit_note_2026-02-10.pdf": {
+    "medicines": [
+      {"medicine": "Metformin", "action": "started", "dose_mg": 500, "how_often": "twice daily", "timing": "with meals", "quote": "Metformin 500 mg Twice daily With meals"},
+      {"medicine": "Amlodipine", "action": "started", "dose_mg": 5, "how_often": "once daily", "timing": "morning", "quote": "Amlodipine 5 mg Once daily Morning"}
+    ],
+    "results": [
+      {"test": "Blood pressure", "value": "148/92", "unit": "mmHg", "quote": "Blood pressure 148/92 mmHg (second reading 146/90)"}
+    ]
+  },
+  "02_lab_report_2026-02-10.pdf": {
+    "results": [
+      {"test": "HbA1c", "value": "8.1", "unit": "%", "quote": "HbA1c 8.1 (H) % below 5.7"},
+      {"test": "LDL cholesterol", "value": "148", "unit": "mg/dL", "quote": "LDL cholesterol 148 (H) mg/dL below 100"}
+    ]
+  },
+  "03_prescription_2026-02-24.pdf": {
+    "medicines": [
+      {"medicine": "Atorvastatin", "action": "started", "dose_mg": 10, "how_often": "once daily", "timing": "at night", "quote": "Atorvastatin 10 mg Once daily At night, for"},
+      {"medicine": "Metformin", "action": "continued", "quote": "Metformin and amlodipine as before."},
+      {"medicine": "Amlodipine", "action": "continued", "quote": "Metformin and amlodipine as before."}
+    ],
+    "results": [
+      {"test": "Blood pressure", "value": "142/90", "unit": "mmHg", "quote": "Blood pressure 142/90 mmHg."}
+    ]
+  },
+  "05_visit_note_2026-05-12.pdf": {
+    "medicines": [
+      {"medicine": "Amlodipine", "action": "stopped", "quote": "Amlodipine Stopped Do not take"},
+      {"medicine": "Losartan", "action": "started", "dose_mg": 50, "how_often": "once daily", "timing": "morning", "quote": "Losartan Started 50 mg once daily, morning"},
+      {"medicine": "Metformin", "action": "changed", "dose_mg": 1000, "how_often": "twice daily", "timing": "with meals", "quote": "Metformin Increased 1000 mg twice daily, with meals"},
+      {"medicine": "Atorvastatin", "action": "continued", "dose_mg": 10, "how_often": "once daily", "timing": "at night", "quote": "Atorvastatin No change 10 mg once daily, at night"}
+    ],
+    "results": [
+      {"test": "Blood pressure", "value": "138/86", "unit": "mmHg", "quote": "Blood pressure 138/86 mmHg 142/90 mmHg"}
+    ]
+  },
+  "06_lab_report_2026-05-12.pdf": {
+    "results": [
+      {"test": "HbA1c", "value": "7.2", "unit": "%", "quote": "HbA1c 7.2 (H) 8.1 (H) % below 5.7"},
+      {"test": "LDL cholesterol", "value": "112", "unit": "mg/dL", "quote": "LDL cholesterol 112 (H) 148 (H) mg/dL below 100"}
+    ]
+  },
+  "07_discharge_summary_2026-07-19.pdf": {
+    "medicines": [
+      {"medicine": "Metformin", "action": "reported", "dose_mg": 500, "how_often": "twice daily", "quote": "Metformin 500 mg twice daily, losartan 50 mg once daily, atorvastatin 10 mg at night."},
+      {"medicine": "Losartan", "action": "reported", "dose_mg": 50, "how_often": "once daily", "quote": "Metformin 500 mg twice daily, losartan 50 mg once daily, atorvastatin 10 mg at night."},
+      {"medicine": "Atorvastatin", "action": "reported", "dose_mg": 10, "timing": "at night", "quote": "Metformin 500 mg twice daily, losartan 50 mg once daily, atorvastatin 10 mg at night."},
+      {"medicine": "Azithromycin", "action": "course", "dose_mg": 500, "how_often": "once daily", "days": 3, "quote": "Azithromycin 500 mg Once daily For 3 days, then stop"}
+    ]
+  },
+  "10_visit_note_2026-11-10.pdf": {
+    "medicines": [
+      {"medicine": "Atorvastatin", "action": "changed", "dose_mg": 20, "how_often": "once daily", "timing": "at night", "quote": "Atorvastatin increased to 20 mg once daily, at night."},
+      {"medicine": "Metformin", "action": "continued", "quote": "Continue all other regular medicines at the doses set on 2026-05-12."},
+      {"medicine": "Losartan", "action": "continued", "quote": "Continue all other regular medicines at the doses set on 2026-05-12."}
+    ],
+    "results": [
+      {"test": "Blood pressure", "value": "126/78", "unit": "mmHg", "quote": "Blood pressure 126/78 mmHg 138/86 mmHg"},
+      {"test": "HbA1c", "value": "6.8", "unit": "%", "quote": "HbA1c 6.8 % 7.2 %"},
+      {"test": "LDL cholesterol", "value": "109", "unit": "mg/dL", "quote": "LDL cholesterol 109 mg/dL 112 mg/dL"}
+    ],
+    "appointments": [
+      {"date": "2027-02-09", "quote": "Next visit 2027-02-09, with a fasting blood test. Do not eat for 8 hours before the test. Water is allowed."}
+    ]
+  }
+}
