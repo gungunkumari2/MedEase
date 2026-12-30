@@ -9,8 +9,7 @@ DOCUMENTS_DIR = ROOT / "mayas-documents"
 FRONTEND_DIST = ROOT / "frontend" / "dist"
 DATA_DIR = Path(os.getenv("PORTAL_DATA_DIR", ROOT / "data"))
 
-# The assignment fixes "today" as 28 December 2026.
-TODAY = date.fromisoformat(os.getenv("PORTAL_TODAY", "2026-12-28"))
+FIXED_TODAY = os.getenv("PORTAL_TODAY", "")
 PATIENT_NAME = "Maya Example"
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
@@ -23,3 +22,8 @@ ALLOWED_HOSTS = os.getenv("PORTAL_HOSTS", "localhost,127.0.0.1").split(",")
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_UPLOAD_PAGES = 30
+
+
+def today() -> date:
+    """The real date, asked each time so it changes at midnight. PORTAL_TODAY can fix it."""
+    return date.fromisoformat(FIXED_TODAY) if FIXED_TODAY else date.today()

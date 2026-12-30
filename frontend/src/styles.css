@@ -83,7 +83,7 @@ label { display: block; font-weight: 600; }
   background: var(--paper); border: 1px solid var(--line); border-radius: var(--round);
 }
 /* Every white surface has the same thin edge and soft shadow. */
-:where(.card, .fact, .places a, .action, .strip, .visit-date, .panel, .path, .examples button, .sheet, .week button) { border: 1px solid var(--line); box-shadow: var(--shadow); }
+:where(.card, .fact, .places a, .action, .strip, .visit-date, .panel, .path, .examples button, .sheet) { border: 1px solid var(--line); box-shadow: var(--shadow); }
 .card .card { box-shadow: none; }
 .card h2 { margin-top: 0; }
 .card.form { display: grid; }
@@ -166,10 +166,11 @@ summary { cursor: pointer; min-height: 44px; padding: 0.5rem 0; font-weight: 600
 .facts-head h2 small { margin-left: 0.5rem; }
 .papers-of { display: flex; flex-wrap: wrap; align-items: center; width: 100%; margin: auto 0 0; border-top: 1px solid var(--line); padding: 0; list-style: none; }
 .papers-of li { margin: 0; }
-.papers-of a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.55rem; font-size: 0.9375rem; font-weight: 500; color: var(--green); text-decoration: none; border-radius: 50px; }
+.papers-of a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.55rem; font-size: 0.9375rem; font-weight: 500; color: var(--green); text-decoration: none; border-radius: 50px; }
 .papers-of a:hover { background: var(--teal-soft); }
 .papers-of > .icon { width: 1.1rem; height: 1.1rem; margin-right: 0.2rem; color: var(--green); }
 .facts + .quiet { margin-top: 1.25rem; }
+.facts + h3, .roomy + .link-card { margin-top: 2rem; }
 .doctor-says { counter-reset: point; }
 .point { position: relative; margin: 1.25rem 0; padding-left: 3.25rem; }
 .point::before { counter-increment: point; content: counter(point); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; font-weight: 700; color: #fff; background: var(--green); border-radius: 50%; }
@@ -320,8 +321,14 @@ button.helper-button:hover { box-shadow: 0 16px 38px rgb(0 60 50 / 0.5); transla
 .bar a.bar-ask { color: #fff; background: var(--green); }
 .bar a.bar-ask.active { background: var(--ink); }
 
-/* The menu at the side: only where there is room for it. */
+/* The menu at the side. On a phone or tablet it slides over the page. */
 .side { display: none; }
+.phone-side:popover-open { position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; gap: 0.9rem; width: min(19rem, 85vw); height: 100dvh; max-height: none; margin: 0; padding: 1.25rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; color: inherit; background: var(--paper); border: 0; border-radius: 0 var(--round) var(--round) 0; }
+body:has(.phone-side:popover-open) { pointer-events: none; } /* a press outside only closes the menu */
+.phone-side { pointer-events: auto; }
+.phone-side::backdrop { background: rgb(0 29 53 / 0.45); }
+.menu-button { display: grid; flex: none; place-items: center; gap: 2px; width: 52px; min-height: 46px; padding: 4px 0; font-size: 0.8125rem; line-height: 1.1; color: #fff; background: var(--green); border: 0; border-radius: var(--round-in); }
+.menu-button .icon { width: 20px; height: 20px; stroke-width: 2.2; }
 .side p { margin: 0 0 0.35rem 0.75rem; font-size: 0.875rem; font-weight: 500; color: var(--ink-soft); }
 .side a { display: flex; align-items: center; gap: 0.75rem; flex: 1 0 auto; max-height: 4.25rem; padding: 0.35rem 0.75rem; font-weight: 500; line-height: 1.25; color: var(--ink); text-decoration: none; border-radius: var(--round-in); transition: background 0.2s; }
 /* Each group grows with its number of places, so every row gets the same share of the height. */
@@ -332,6 +339,15 @@ button.helper-button:hover { box-shadow: 0 16px 38px rgb(0 60 50 / 0.5); transla
 .side a:hover { background: var(--teal-soft); }
 .side a.active { font-weight: 600; color: #fff; background: linear-gradient(120deg, #1c6660, var(--green)); }
 .side a.active .tile-icon { background: #fff; }
+.side-button { position: absolute; top: 0.6rem; right: 0.6rem; display: grid; place-items: center; width: 44px; padding: 0; color: var(--green); background: none; border: 0; }
+.side-button .icon { width: 1.25rem; height: 1.25rem; stroke-width: 2.2; }
+/* Closed: a slim strip that says Menu, with the same pictures under it. */
+.is-small .side-button { position: static; flex: none; gap: 0.25rem; width: 100%; padding: 0.6rem 0; font-size: 0.875rem; color: #fff; background: var(--green); border-radius: var(--round-in); }
+.is-small .side-button:hover { background: var(--ink); }
+.is-small p { display: none; }
+.side.is-small div { justify-content: space-around; padding: 0; }
+.side.is-small div + div { padding-top: 0.6rem; }
+.is-small a { justify-content: center; padding-inline: 0; }
 
 /* The page for her doctor */
 .print-button { display: block; margin: 0 0 1.25rem; }
@@ -444,12 +460,12 @@ main { overflow-x: clip; } /* parts slide in from the sides */
 .top-plain { justify-content: space-between; }
 .landing > .signin { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 1.75rem; min-height: calc(100svh - 69px - 3rem); margin-bottom: 0; padding: 1.5rem 12px 4.25rem; }
 /* A tab like the header's, at the foot of the picture. The next cards show a little below it, so she sees that the page goes on. */
-.more { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: fit-content; height: 3.25rem; margin: -3.25rem auto 1.25rem; padding: 0.4rem 1.4rem 0; font-size: 1.0625rem; font-weight: 600; color: var(--ink); text-decoration: none; background: var(--page); border-radius: 24px 24px 0 0; }
-.more::before, .more::after { content: ''; position: absolute; bottom: 0; width: 25px; height: 24px; } /* 1px overlap hides a seam */
-.more::before { right: calc(100% - 1px); background: radial-gradient(circle at 0 0, transparent 24px, var(--page) 24.5px); }
-.more::after { left: calc(100% - 1px); background: radial-gradient(circle at 100% 0, transparent 24px, var(--page) 24.5px); }
-.more:hover { color: var(--green); }
-.more .icon { width: 1.35rem; height: 1.35rem; stroke-width: 2.4; color: var(--green); rotate: 90deg; }
+.explore { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: fit-content; height: 3.25rem; margin: -3.25rem auto 1.25rem; padding: 0.4rem 1.4rem 0; font-size: 1.0625rem; font-weight: 600; color: var(--ink); text-decoration: none; background: var(--page); border-radius: 24px 24px 0 0; }
+.explore::before, .explore::after { content: ''; position: absolute; bottom: 0; width: 25px; height: 24px; } /* 1px overlap hides a seam */
+.explore::before { right: calc(100% - 1px); background: radial-gradient(circle at 0 0, transparent 24px, var(--page) 24.5px); }
+.explore::after { left: calc(100% - 1px); background: radial-gradient(circle at 100% 0, transparent 24px, var(--page) 24.5px); }
+.explore:hover { color: var(--green); }
+.explore .icon { width: 1.35rem; height: 1.35rem; stroke-width: 2.4; color: var(--green); rotate: 90deg; }
 .signin-words { text-align: center; }
 .signin-words h1 { font-size: min(2.75rem, 13vw); }
 .signin-words h1 span { padding-bottom: 0.15em; color: #d6e255; background: linear-gradient(100deg, #eef5a8, #d6e255 45%, #7fd07f); background-clip: text; -webkit-text-fill-color: transparent; }
@@ -522,12 +538,14 @@ main { overflow-x: clip; } /* parts slide in from the sides */
 .photo-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .photo-button:focus-within { outline: 3px solid var(--green); outline-offset: 3px; }
 @media (pointer: coarse) { .no-touch { display: none; } }
+.only-touch + .photo-button { color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 1px #72828f; } /* one main button: the camera */
+@media (pointer: fine) { .only-touch + .photo-button { color: #fff; background: var(--green); box-shadow: none; } .only-touch + .photo-button.pill-light { color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); } }
 @media (pointer: fine) { .only-touch { display: none; } } /* a laptop has no camera to point at a strip */
 .fact > .tag { margin-top: 1rem; }
 :is(h2, h3).fact-name { margin-top: 0; font-size: 1.125rem; font-weight: 700; color: var(--ink); }
 .fact details { width: 100%; margin-top: auto; padding-top: 0.75rem; }
 .fact summary { color: var(--green); }
-.home h2 { margin: 2.5rem 0 1rem; }
+.home > h2 { margin: 2.5rem 0 1rem; }
 .places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.5rem, 40%)), 1fr)); gap: 1rem; }
 .places a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; min-height: 8.5rem; padding: 1.5rem 0.75rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.25; text-align: center; color: var(--ink); text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: var(--round); }
 .places a:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -604,14 +622,18 @@ a.fact:hover, .places a:hover { border-color: var(--green); }
 
 
 /* How are you today? */
-.week { display: grid; grid-template-columns: repeat(7, minmax(4.6rem, 1fr)); gap: 0.6rem; padding: 0.3rem; margin: -0.3rem; overflow-x: auto; }
-.week button { display: grid; justify-items: center; gap: 0.5rem; padding: 0.9rem 0.3rem; border: 1px solid var(--line); border-radius: var(--round-in); }
-.week button[aria-pressed='true'] { border-color: var(--green); }
-.week b { font-size: 0.875rem; }
-.week small { display: flex; align-items: center; gap: 0.25rem; min-height: 1.4rem; }
-.week .cup { width: 1.3rem; }
-.face, .no-face { width: 2.6rem; height: 2.6rem; }
-.no-face { display: grid; place-items: center; font-size: 1.4rem; color: var(--ink-soft); border: 2px dashed #a9b5bd; border-radius: 50%; }
+/* Two weeks of an ordinary calendar. White days can be pressed. */
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--round); box-shadow: var(--shadow); }
+.weekday { padding: 0.2rem 0; font-size: 0.875rem; font-weight: 500; text-align: center; color: var(--ink-soft); }
+.day { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-height: 5.25rem; padding: 0.6rem 0.1rem; color: #66757f; background: var(--page); border: 1px solid transparent; border-radius: var(--round-in); }
+.day b { font-size: 1.0625rem; font-weight: 500; }
+button.day { color: var(--ink); background: var(--paper); border-color: #b9c6bf; }
+button.day b { font-weight: 700; }
+.day small { font-size: 1.125rem; line-height: 1.5; color: var(--green); }
+.is-today small { font-size: 0.875rem; font-weight: 700; line-height: 1.9; }
+.day .face { width: 2rem; height: 2rem; }
+button.day[aria-pressed='true'] { background: var(--teal-soft); border-color: var(--green); box-shadow: inset 0 0 0 1.5px var(--green); }
+.face { width: 2.6rem; height: 2.6rem; }
 .face { fill: #d6e255; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
 .face path { fill: none; stroke-width: 1.8; }
 .face-okay { fill: #f7e08a; }
@@ -643,7 +665,6 @@ a.fact:hover, .places a:hover { border-color: var(--green); }
 .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.8rem; margin: 0.8rem 0 1rem; }
 .noticed p { margin: 0.75rem 0 0.25rem; }
 .week-days { margin-bottom: 1.5rem; }
-.week button { align-content: start; }
 .noticed-urgent { background: var(--alarm-soft); border: 2px solid var(--alarm); }
 
 /* My health card */
@@ -758,6 +779,7 @@ footer :focus-visible { outline-color: #d6e255; }
   .bento > :last-child { grid-column: 1 / -1; flex-direction: row; }
   .bento > :last-child > * { flex: 1 1 0; min-width: 0; }
   .story { grid-template-columns: 1fr 2fr; }
+  .footer-columns { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* Tablet */
@@ -814,9 +836,11 @@ footer :focus-visible { outline-color: #d6e255; }
   footer { margin-bottom: 10px; padding: 4rem 3rem 1.75rem; }
   .credit { padding-right: 5rem; } /* clear of the round chat button */
   :root { --h1: 4.75rem; --h2: 2.25rem; --stat: 1.875rem; --statement: 1.5rem; }
-  .bar { display: none; }
-  body:has(.side) { --side: 17.25rem; } /* the menu and the gap after it */
-  .side { position: fixed; z-index: 18; inset: 10px auto 10px 10px; display: flex; flex-direction: column; gap: 0.9rem; width: calc(var(--side) - 10px); padding: 1.25rem 0.75rem 0.75rem; overflow-y: auto; background: var(--paper); border-radius: var(--round); box-shadow: 0 6px 24px rgb(0 29 53 / 0.08); }
+  .bar, .menu-button, .phone-side:popover-open { display: none; }
+  body:has(.side:not(.phone-side)) { --side: 17.25rem; } /* the menu and the gap after it */
+  body:has(.side.is-small) { --side: 6rem; }
+  .side:not(.phone-side) { position: fixed; z-index: 18; inset: 10px auto 10px 10px; display: flex; flex-direction: column; gap: 0.9rem; width: calc(var(--side) - 10px); padding: 1.25rem 0.75rem 0.75rem; overflow-y: auto; background: var(--paper); border-radius: var(--round); box-shadow: 0 6px 24px rgb(0 29 53 / 0.08); }
+  .side.is-small:not(.phone-side) { padding: 0.6rem 0.6rem 0.75rem; }
   body:has(.page) { --edge: 26px; } /* room at the sides of every page after sign-in */
   .page { margin-left: var(--side, 0px); padding-inline: var(--edge); }
   body:has(.page) footer { margin-inline: calc(var(--edge) + var(--side, 0px)) var(--edge); }
@@ -862,6 +886,117 @@ footer :focus-visible { outline-color: #d6e255; }
   .top nav a.pill { padding-inline: 20px; }
 }
 
+/* Phone: one calm column. Cards are only as tall as their words, and buttons are as wide as the card. */
+@media screen and (max-width: 41.99rem) {
+  :root { --gap: 2.75rem; }
+  .page { padding-inline: 16px; }
+  .top:not(.top-plain) { padding-inline: 16px; }
+  .brand { width: 150px; }
+  .page-head { margin-bottom: 1.25rem; padding: 1.1rem 1.25rem 1.4rem; }
+  .page-head h1 { font-size: 2rem; }
+  .page-head p { margin-top: 0.5rem; font-size: 1rem; }
+  .back { margin-bottom: 0.8rem; }
+  .bar a { font-size: 0.875rem; }
+
+  .card, .visit-date, .doctor-says { padding: 1.25rem; }
+  .rows { padding-block: 0.25rem; }
+  .facts, .papers, .grid { gap: 0.85rem; }
+  .fact { padding: 1.25rem; }
+  .fact-name { margin-bottom: 1rem; }
+  .fact > p { margin-bottom: 1rem; }
+  .fact > .primary, .print-button, .visit-date .row { width: 100%; }
+  .roomy, .step { margin-top: 2.5rem; }
+  .columns > * + * { margin-top: 1.5rem; }
+  .upload { max-width: none; margin-bottom: 1.25rem; }
+  .visit-date .row, .photo-words .row { display: grid; justify-content: stretch; }
+  .visit-date .row > *, .photo-button { justify-content: center; }
+  .photo-check { gap: 1.25rem; padding: 1.75rem 1.25rem; }
+  .photo-words h2 { font-size: 1.625rem; }
+  .letter-side .row > * { flex: 1 1 auto; }
+  .letter { padding: 1.75rem 1.25rem; }
+  .health-card { padding: 1.25rem; }
+  .health-card > header { margin: -1.25rem -1.25rem 0; padding: 1.25rem; }
+  .path { grid-template-columns: repeat(3, 1fr); }
+
+  /* Home: picture on the left, words beside it, so all three fit on one screen. */
+  .home > .facts > .fact { position: relative; padding: 1.1rem 3.25rem 1.1rem 5.25rem; }
+  .home .fact-name { margin-bottom: 0.3rem; font-weight: 500; color: var(--ink-soft); }
+  .home .fact-name > * { position: absolute; top: 50%; translate: 0 -50%; }
+  .home .fact-name > .tile-icon { left: 1.25rem; }
+  .home .fact-name > .icon { right: 1.25rem; }
+  .home .figure { font-size: 1.5rem; }
+  .home .fact-line { margin-top: 0.3rem; }
+  .places { gap: 0.85rem; }
+  .places a { min-height: 7.75rem; padding: 1.1rem 0.5rem; }
+
+  /* A medicine: its name on the left, its dose on the right. */
+  article.fact:has(> .figure), .history .fact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; }
+  article.fact:has(> .figure) > *, .history .fact > * { grid-column: 1 / -1; min-width: 0; }
+  article.fact:has(> .figure) > .fact-name, .history .fact > .fact-name { grid-column: 1; margin: 0; }
+  article.fact:has(> .figure) > .figure { grid-column: 2; font-size: 1.5rem; }
+  article.fact > .fact-line { margin-top: 0.75rem; }
+  .fact details { padding-top: 0.25rem; }
+  .history .fact > .add { grid-column: 2; grid-row: 1; margin: 0; }
+  .history .fact > p { margin: 0.75rem 0 0; }
+  .history .fact > :is(.entry, form) { margin-top: 0.75rem; }
+
+  .calendar { gap: 0.25rem; padding: 0.6rem; }
+  .day { min-height: 4.5rem; padding-top: 0.5rem; }
+  .day b { font-size: 1rem; white-space: nowrap; }
+  .day { padding-inline: 0; }
+  .is-today small { font-size: min(0.875rem, 3.4vw); letter-spacing: -0.3px; }
+
+  .sheet section { margin-top: 2.5rem; }
+
+  .stat, .photo-card, .features .service { min-height: 0; padding: 1.5rem; }
+  .features .service strong { margin: 1rem 0 0.5rem; padding: 0; }
+  .features .service span { min-height: 0; }
+  .service span, .timeline p, .faq p { font-size: 1rem; }
+  .services, .stats, .pair, .bento, .bento > div { gap: 0.85rem; }
+  .stat-helix { background: var(--paper); }
+  .landing > section > h2 { margin-bottom: 1.5rem; }
+  .landing > .intro { margin-bottom: 2rem; padding-top: 0; }
+  .intro { gap: 1rem; }
+  .intro > p { max-width: none; }
+  .timeline { gap: 1.5rem; }
+  .timeline h3 { margin: 0.75rem 0 0.3rem; }
+  .bento img, .story img { display: none; } /* the same picture is already above */
+  .bento .photo-card { flex: none; }
+  .story { padding: 1.5rem; }
+  .story > div { padding: 0; }
+  .story h2 { margin-bottom: 0.75rem; }
+  .story p { margin: 0; line-height: 1.45; }
+  .band { min-height: 17rem; }
+  .band h2 { margin-bottom: 1.25rem; }
+  .faq { margin-bottom: 0; }
+
+  footer { padding: 1.5rem 1.25rem; }
+  body:has(.page) footer { margin-inline: 16px; }
+  .footer-columns { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
+  .footer-about { display: flex; align-items: center; gap: 1rem; }
+  .footer-about span { flex: none; padding: 0.5rem 0.7rem; }
+  .footer-about .brand { width: 105px; }
+  .footer-about p { margin: 0; font-size: 0.9375rem; line-height: 1.35; }
+  footer h2 { margin-bottom: 0.2rem; }
+  footer a { display: flex; align-items: center; min-height: 44px; padding: 0; line-height: 1.3; }
+  footer nav:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  footer nav:last-child h2 { grid-column: 1 / -1; }
+  .footer-columns > div:nth-child(3) { display: none; } /* "It helps you": the opening page has just said it */
+  .credit { margin-top: 1.25rem; padding-top: 1rem; }
+}
+
+/* The smallest phones: room for the whole hint beside the button. */
+@media screen and (max-width: 22.5rem) {
+  .is-start .chat-form input { padding-inline: 0.7rem 0; }
+  .is-start .chat-form .primary { padding-inline: 1.1rem; }
+}
+
+/* An iPhone zooms into a box with smaller letters than this, and the page then sits crooked. */
+@media (pointer: coarse) { input, textarea { font-size: max(16px, 1rem); } }
+
+/* A phone on its side is low: the logo scrolls away, so more of the page shows. */
+@media screen and (max-height: 30rem) { .top { position: static; } }
+
 @media (prefers-reduced-motion: no-preference) {
   .dots i { animation: hop 1.2s ease-in-out infinite; }
   .dots i:nth-child(2) { animation-delay: 0.15s; }
@@ -880,7 +1015,7 @@ footer :focus-visible { outline-color: #d6e255; }
   .hero.signin::before { animation: drift 24s ease-in-out infinite alternate; }
   @keyframes drift { to { scale: 1.12; } }
   html { scroll-behavior: smooth; }
-  .more .icon { animation: bob 1.4s ease-in-out 1s 6; }
+  .explore .icon { animation: bob 1.4s ease-in-out 1s 6; }
   @keyframes bob { 50% { translate: 0 4px; } }
   .link-card:hover, .action:hover { transform: translateY(-4px); }
 

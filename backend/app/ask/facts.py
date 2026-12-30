@@ -11,7 +11,7 @@ from difflib import get_close_matches
 from sqlalchemy import func
 from sqlmodel import Session, select
 
-from app.core.config import TODAY
+from app.core.config import today
 from app.core.models import Action, Appointment, Category, Document, MedicineEvent, Section
 from app.history.service import list_entries, recorded_allergies
 from app.medicines.rules import MedicineState, Status
@@ -258,7 +258,7 @@ def coming_visits(session: Session) -> list[Appointment]:
     """One per date, soonest first. Code can't tell a moved visit from an extra one."""
     visits = session.exec(
         select(Appointment)
-        .where(Appointment.confirmed, Appointment.date >= TODAY)
+        .where(Appointment.confirmed, Appointment.date >= today())
         .order_by(Appointment.date, Appointment.id)
     )
     by_date: dict[date, Appointment] = {}

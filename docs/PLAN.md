@@ -156,7 +156,7 @@ Text inside a PDF is treated as information, never as instructions to the AI.
 - No request leaves the laptop. Fonts, icons and scripts are bundled.
 - The app opens only on the laptop by default. Phone access over local Wi-Fi is switched on deliberately and needs a PIN. That connection is not encrypted, which we state as a limitation.
 - Urgent symptoms trigger a fixed message to get medical help, with the warning lines from her own documents. No AI is involved.
-- The app treats 28 December 2026 as today, through one setting.
+- "Today" is the real date on the laptop. One setting, `PORTAL_TODAY`, can fix it to one day.
 
 ## 8. Facts the app must get right
 

@@ -9,7 +9,7 @@ from datetime import date, timedelta
 from sqlmodel import Session, select
 
 from app.ask.urgent import URGENT
-from app.core.config import TODAY
+from app.core.config import today
 from app.core.errors import PortalError
 from app.core.models import CheckIn, Document, Feeling
 from app.results.service import latest_assessment, results_over_time
@@ -99,10 +99,12 @@ def _source(session: Session, filename: str, quote: str) -> dict:
 
 
 def last_week(session: Session) -> list[CheckIn]:
-    first = TODAY - timedelta(days=DAYS - 1)
+    first = today() - timedelta(days=DAYS - 1)
     return list(
         session.exec(
-            select(CheckIn).where(CheckIn.day >= first, CheckIn.day <= TODAY).order_by(CheckIn.day)
+            select(CheckIn)
+            .where(CheckIn.day >= first, CheckIn.day <= today())
+            .order_by(CheckIn.day)
         )
     )
 
@@ -110,8 +112,8 @@ def last_week(session: Session) -> list[CheckIn]:
 def overview(session: Session) -> dict:
     week = last_week(session)
     return {
-        "today": TODAY,
-        "days": [TODAY - timedelta(days=n) for n in range(DAYS)],
+        "today": today(),
+        "days": [today() - timedelta(days=n) for n in range(DAYS)],
         "check_ins": session.exec(select(CheckIn).order_by(CheckIn.day.desc()).limit(60)).all(),
         "symptoms": [
             {"key": key, "name": name, "urgent": urgent, "source": _source(session, file, quote)}
@@ -236,7 +238,7 @@ def week_in_words(session: Session, to_her: bool = False) -> str:
 
 
 def save(session: Session, day: date, values: dict) -> dict:
-    if not TODAY - timedelta(days=DAYS - 1) <= day <= TODAY:
+    if not today() - timedelta(days=DAYS - 1) <= day <= today():
         raise PortalError("DAY_CLOSED", "You can write about today and the 6 days before it.", 422)
     if (values["bp_high"] is None) != (values["bp_low"] is None):
         raise PortalError("INVALID", "Blood pressure has two numbers. Please write both.", 422)

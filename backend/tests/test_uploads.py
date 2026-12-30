@@ -216,7 +216,7 @@ def test_a_refused_paper_does_not_speak_for_her_doctor(client, monkeypatch):
 
 def test_the_paper_date_is_not_a_birth_date_or_in_the_future(client, monkeypatch):
     assert _parse_date("Birth Date: 1974-03-02  Date: 2026-12-21") == date(2026, 12, 21)
-    monkeypatch.setattr(service, "TODAY", date(2026, 12, 1))
+    monkeypatch.setattr(service, "today", lambda: date(2026, 12, 1))
     late = upload(client).json()["error"]
     assert (late["code"], "after today" in late["message"]) == ("DATE_NEEDED", True)
     assert upload(client, paper_date="2026-11-30").json()["date"] == "2026-11-30"

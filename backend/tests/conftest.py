@@ -5,6 +5,7 @@ import tempfile
 os.environ["PORTAL_DATA_DIR"] = tempfile.mkdtemp()
 os.environ["OLLAMA_URL"] = "http://127.0.0.1:9"
 os.environ["PORTAL_HOSTS"] = "testserver"
+os.environ["PORTAL_TODAY"] = "2026-12-28"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

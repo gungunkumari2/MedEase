@@ -20,7 +20,7 @@ from app.ask.guide import guide
 from app.ask.search import search
 from app.ask.urgent import URGENT
 from app.checkin.service import week_in_words
-from app.core.config import TODAY
+from app.core.config import today
 from app.core.errors import PortalError
 from app.core.models import Appointment, Document, Section, TestResult
 from app.medicines.rules import MedicineState, Status
@@ -136,7 +136,7 @@ def checked_facts(session: Session) -> str:
         results.setdefault(f"{r.test} ({r.unit})", []).append(f"{r.value} on {r.date:%-d %B %Y}")
     lines += [f"{test}: {', then '.join(values)}" for test, values in results.items()]
     for visit in session.exec(
-        select(Appointment).where(Appointment.confirmed, Appointment.date >= TODAY)
+        select(Appointment).where(Appointment.confirmed, Appointment.date >= today())
     ):
         lines.append(f"Next visit: {visit.date:%-d %B %Y}")
     return "\n".join(lines)
@@ -280,7 +280,7 @@ def _health_answer(session: Session, question: str) -> dict:
     try:
         reply = ollama.chat_json(
             SYSTEM,
-            f"Today is {TODAY:%-d %B %Y}.\n\n"
+            f"Today is {today():%-d %B %Y}.\n\n"
             + "\n\n".join(blocks)
             + f"\n\nMaya's question: {question}",
             SCHEMA,
@@ -298,7 +298,7 @@ def _health_answer(session: Session, question: str) -> dict:
     medicines = set(states)
     # Passage labels are left out, so "[2]" cannot excuse an invented "2".
     given = "\n".join(
-        [facts, f"{TODAY:%-d %B %Y}"] + [f"{_label(session, p)}\n{p['text']}" for p in passages]
+        [facts, f"{today():%-d %B %Y}"] + [f"{_label(session, p)}\n{p['text']}" for p in passages]
     )
     from_her = any(passages[n - 2]["origin"] == "history" for n in cited if n > 1)
     read = "\n\n".join(blocks[n - 1] for n in sorted(cited))

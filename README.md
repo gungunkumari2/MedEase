@@ -14,7 +14,7 @@ It runs fully on one laptop, with the internet off. **It is a demo, not medical 
   blood pressure. It notices changes and shows what her papers say, and never says what they mean
 - **What is this medicine?** On the Ask page she takes or chooses a picture of a strip. The AI copies the printed
   words, she checks them, and code compares them with her papers. The picture is not kept.
-  Made-up strips to try it with are in `test-pictures/`
+  Real photos to try it with are in `test-pictures/`, with their credits
 - **A letter to my daughter:** she ticks what to share. It can look up her daughter's question too
 - **My health card:** allergies, conditions, vaccines and dates to remember
 - **Reminders:** a calendar file for daily medicines or the visit. It names no medicine or illness
@@ -44,6 +44,9 @@ and `gemma3:4b`, which only reads the words on a picture of a strip.
 
 Open <http://localhost:8000>. The first question is slower while the AI loads.
 
+`run.sh` starts Ollama with its online features off (`OLLAMA_NO_CLOUD=1`). If Ollama is already
+running, quit it first. Otherwise it may ask ollama.com for a list of models when it starts.
+
 To use it on a phone on the same Wi-Fi, choose a PIN when asked:
 
 ```bash
@@ -70,8 +73,8 @@ Otherwise the browser reads with the best voice on the device.
 
 ## Her data
 
-Everything is in the `data/` folder. Delete that folder to start again. The app treats
-28 December 2026 as today; set `PORTAL_TODAY` to change it.
+Everything is in the `data/` folder. Delete that folder to start again. "Today" is the
+real date on the laptop. Set `PORTAL_TODAY=2026-12-28` to fix it to one day.
 
 ## Checks
 

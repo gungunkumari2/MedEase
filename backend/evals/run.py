@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 os.environ["PORTAL_DATA_DIR"] = tempfile.mkdtemp()  # never Maya's real data
+os.environ.setdefault("PORTAL_TODAY", "2026-12-28")  # the same answers on any day
 
 from sqlmodel import Session  # noqa: E402
 

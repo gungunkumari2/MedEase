@@ -67,7 +67,13 @@ test('notes show only on their own day, but an urgent one also stays on today', 
     ],
   }
   vi.stubGlobal('fetch', () => Promise.resolve(new Response(JSON.stringify(data), { status: 200 })))
-  render(<MemoryRouter><CheckInPage /></MemoryRouter>)
+  const { container } = render(<MemoryRouter><CheckInPage /></MemoryRouter>)
+  // An ordinary calendar: Monday to Sunday, from left to right. Only the open days can be pressed.
+  expect(await screen.findByRole('heading', { name: 'December 2026' })).toBeInTheDocument()
+  expect([...container.querySelectorAll('.day b')].map((b) => b.textContent)).toEqual(['21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '1 Jan', '2', '3'])
+  expect([...container.querySelectorAll('button.day b')].map((b) => b.textContent)).toEqual(['26', '27', '28'])
+  expect(screen.getByRole('button', { name: /^Today, 28 December 2026/ })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('heading', { name: 'Today, Monday 28 December' })).toBeInTheDocument()
   expect(await screen.findByText('Tea note')).toBeInTheDocument()
   expect(screen.getByText('Chest pain note')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: /^27 December 2026/ }))

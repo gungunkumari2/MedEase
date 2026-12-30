@@ -32,6 +32,7 @@ import picture from './picture.svg?raw'
 import alert from './alert.svg?raw'
 import arrow from './arrow.svg?raw'
 import close from './close.svg?raw'
+import menu from './menu.svg?raw'
 
 export const icons = {
   home,
@@ -66,4 +67,5 @@ export const icons = {
   alert,
   arrow,
   close,
+  menu,
 }

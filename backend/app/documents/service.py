@@ -11,7 +11,7 @@ from sqlmodel import Session, select
 from app.ask import ollama
 from app.ask.checks import problem_with
 from app.ask.grounding import is_quoted, is_supported
-from app.core.config import DATA_DIR, DOCUMENTS_DIR, MAX_UPLOAD_BYTES, PATIENT_NAME, TODAY
+from app.core.config import DATA_DIR, DOCUMENTS_DIR, MAX_UPLOAD_BYTES, PATIENT_NAME, today
 from app.core.errors import PortalError
 from app.core.models import Appointment, Document, MedicineEvent, Section, TestResult
 from app.documents.extract import read_medicines, read_next_visit, read_results
@@ -86,9 +86,9 @@ def upload(session: Session, content: bytes, given_date: date | None, name_ok: b
             found = f"It says “{parsed.patient[:80]}”."
         raise PortalError("NAME_CHECK", f"Is this paper yours? {found}", 409)
     dates = [d for d in (parsed.date, given_date) if d]
-    day = next((d for d in dates if d <= TODAY), None)
+    day = next((d for d in dates if d <= today()), None)
     if day is None and dates:
-        message = f"That date is after today, {TODAY:%-d %B %Y}. What date is on this paper?"
+        message = f"That date is after today, {today():%-d %B %Y}. What date is on this paper?"
         raise PortalError("DATE_NEEDED", message, 422)
     if day is None:
         raise PortalError("DATE_NEEDED", "I can't see a date. What date is on this paper?", 422)

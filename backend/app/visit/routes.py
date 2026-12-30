@@ -5,7 +5,7 @@ from pydantic import BaseModel, StringConstraints
 from sqlmodel import Session, select
 
 from app.ask.facts import coming_visits
-from app.core.config import TODAY
+from app.core.config import today
 from app.core.db import get_session
 from app.core.errors import PortalError
 from app.core.models import Section, VisitQuestion
@@ -49,9 +49,9 @@ def visit(session: Session = Depends(get_session)) -> dict:
             )
         ]
     return {
-        "today": TODAY,
+        "today": today(),
         "date": upcoming.date if upcoming else None,
-        "days_left": (upcoming.date - TODAY).days if upcoming else None,
+        "days_left": (upcoming.date - today()).days if upcoming else None,
         "source": source(session, upcoming) if upcoming else None,
         "later": [{"date": v.date, "source": source(session, v)} for v in visits[1:]],
         "prepare": prepare,

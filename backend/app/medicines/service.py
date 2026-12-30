@@ -1,6 +1,6 @@
 from sqlmodel import Session, select
 
-from app.core.config import TODAY
+from app.core.config import today
 from app.core.models import Category, Document, HistoryEntry, MedicineEvent
 from app.medicines.rules import (
     MedicineState,
@@ -46,7 +46,7 @@ ALSO_GIVEN = {
 
 
 def load_states(session: Session) -> dict[str, MedicineState]:
-    return current_medicines(list(session.exec(select(MedicineEvent))), TODAY)
+    return current_medicines(list(session.exec(select(MedicineEvent))), today())
 
 
 def source(session: Session, fact) -> dict:

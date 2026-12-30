@@ -25,7 +25,7 @@
 | Reminders as a calendar file | Phone notifications | It works offline and rings when MedEase is closed. She sets the times, because her papers give none |
 | "I can't find the answer in your papers" | "Your records don't say" | The small model sometimes misses what is there, so it must not sound certain |
 | Home has 3 facts and one grid of buttons, each place once | Charts, lists and cards for every feature | It had about 15 boxes, and was hard to read. The details are now on their own pages |
-| One menu on every page, and "Go back" opens the page she came from | A menu button on phones, and a second menu on the opening page | A friend tried it and could not find the way from one page to another |
+| The main places always in view, the rest behind one button that says "Menu", and "Go back" opens the page she came from | A menu button alone on phones, and a second menu on the opening page | A friend tried it and could not find the way from one page to another |
 | Answers appear word by word only after every check has passed | Showing the AI's words as it writes them | It feels as quick and friendly, but she never sees an unchecked word |
 | One-press sign-in, no password | A real login | One fictional patient, nothing leaves the laptop, and a password is one more thing to forget. It is a welcome step, not protection. Phone access has a PIN that the server checks |
 

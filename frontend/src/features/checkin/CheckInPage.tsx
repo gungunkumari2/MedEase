@@ -40,7 +40,19 @@ function Face({ feeling }: { feeling: Feeling }) {
   return <Drawing svg={FEELINGS.find((f) => f.key === feeling)!.face} className={`face face-${feeling}`} />
 }
 
-const shortDay = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' })
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const ONE_DAY = 86_400_000
+
+/** Whole weeks, Monday to Sunday, around the days she can fill in. */
+function calendarDays(open: string[]): string[] {
+  const times = open.map((d) => Date.parse(d)).sort((a, b) => a - b)
+  const weekday = (time: number) => (new Date(time).getUTCDay() + 6) % 7
+  const monday = times[0] - weekday(times[0]) * ONE_DAY
+  const sunday = times.at(-1)! + (6 - weekday(times.at(-1)!)) * ONE_DAY
+  return Array.from({ length: (sunday - monday) / ONE_DAY + 1 }, (_, i) => new Date(monday + i * ONE_DAY).toISOString().slice(0, 10))
+}
+
+const withWeekday = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
 
 function Form({ day, saved, symptoms, lastBp, onSaved }: { day: string; saved?: CheckIn; symptoms: Symptom[]; lastBp?: LastBp | null; onSaved: (all: CheckIns) => void }) {
   const [feeling, setFeeling] = useState<Feeling | null>(saved?.feeling ?? null)
@@ -204,6 +216,7 @@ export function CheckInPage() {
   const data = saved ?? loaded.data
   if (!data) return <PageStatus error={loaded.error} />
   const day = picked || data.today
+  const month = formatDate(data.today).split(' ').slice(1).join(' ')
   const byDay = new Map(data.check_ins.map((c) => [c.day, c]))
 
   // A note belongs to the days it comes from. An urgent one also stays on today, so she cannot miss it.
@@ -225,27 +238,31 @@ export function CheckInPage() {
       <PageHead title="How are you today?">One minute, a few taps. I remember it, so you don’t have to.</PageHead>
 
       <section className="week-days" aria-labelledby="week">
-        <h2 id="week">Your last 7 days</h2>
-        <div className="week">
-          {data.days.map((d) => {
+        <h2 id="week">{month}</h2>
+        <div className="calendar">
+          {WEEKDAYS.map((name) => <span className="weekday" key={name} aria-hidden="true">{name}</span>)}
+          {calendarDays(data.days).map((d) => {
+            const [date, name] = formatDate(d).split(' ')
+            // The first of a month says which month it is.
+            const label = <b>{Number(date)}{date === '1' && ` ${name.slice(0, 3)}`}</b>
+            if (!data.days.includes(d)) return <span className="day" key={d} aria-hidden="true">{label}</span>
             const c = byDay.get(d)
             const told = c ? `${FEELINGS.find((f) => f.key === c.feeling)!.name}${c.sweet_tea ? `, ${c.sweet_tea} sweet tea` : ''}${c.walk_minutes ? `, ${c.walk_minutes} minutes walk` : ''}` : 'nothing yet'
+            const isToday = d === data.today
             return (
-              <button key={d} aria-pressed={d === day} onClick={() => setPicked(d)} aria-label={`${formatDate(d)}: ${told}`}>
-                <b>{d === data.today ? 'Today' : shortDay(d)}</b>
-                {c ? <Face feeling={c.feeling} /> : <span className="no-face">+</span>}
-                {c?.sweet_tea != null && <small><Cup state={c.sweet_tea ? 'full' : 'empty'} />{c.sweet_tea}</small>}
-                {c?.walk_minutes != null && <small>{c.walk_minutes} min</small>}
+              <button className={isToday ? 'day is-today' : 'day'} key={d} aria-pressed={d === day} onClick={() => setPicked(d)} aria-label={`${isToday ? 'Today, ' : ''}${formatDate(d)}: ${told}`}>
+                {label}
+                {c ? <Face feeling={c.feeling} /> : <small>{isToday ? 'Today' : '+'}</small>}
               </button>
             )
           })}
         </div>
-        <p className="quiet">Missed a day? Press it to fill it in. It is fine to leave it.</p>
+        <p className="quiet">Missed a day? Press a white day to fill it in. It is fine to leave it.</p>
       </section>
 
       <div className="columns">
         <section aria-labelledby="day">
-          <h2 id="day">{day === data.today ? 'Today' : formatDate(day)}</h2>
+          <h2 id="day">{day === data.today && 'Today, '}{withWeekday(day)}</h2>
           <Form key={`${day}-${removals}`} day={day} saved={byDay.get(day)} symptoms={data.symptoms} lastBp={data.last_bp} onSaved={setSaved} />
           {byDay.has(day) && <button className="plain" onClick={remove}>Remove this day</button>}
           {problem && <Notice tone="error">{problem}</Notice>}

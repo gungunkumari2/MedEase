@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import logo from './assets/logo/logo.png'
 import { AskPage } from './features/ask/AskPage'
@@ -34,7 +34,7 @@ const PAGES = [
   { to: '/visit', name: 'My visit' },
 ]
 
-// The bar at the bottom of a phone or tablet: always in view, so there is no menu to find or open.
+// The bar at the bottom of a phone or tablet: always in view. The menu button at the top has the rest.
 const BAR: { to: string; name: string; icon: IconName }[] = [
   { to: '/dashboard', name: 'Home', icon: 'home' },
   { to: '/medicines', name: 'Medicines', icon: 'pill' },
@@ -58,16 +58,34 @@ const MENU = [
   { name: 'To share', places: ['/visit/sheet', '/letter'] },
 ].map((group) => ({ ...group, places: group.places.map((to) => [...PLACES, RESULTS].find((p) => p.to === to)!) }))
 
-/** On a computer, on every page but Home, which shows the same places as cards. A phone has the bar and the links at the foot. */
-function SideMenu() {
+function MenuLinks({ isSmall = false, onPick }: { isSmall?: boolean; onPick?: () => void }) {
+  return MENU.map((group) => (
+    <div key={group.name} style={{ flexGrow: group.places.length }}>
+      <p>{group.name}</p>
+      {group.places.map((p) => <NavLink key={p.to} to={p.to} onClick={onPick} title={isSmall ? p.name : undefined}><span className="tile-icon"><Icon name={p.icon} /></span><span className={isSmall ? 'visually-hidden' : undefined}>{p.name}</span></NavLink>)}
+    </div>
+  ))
+}
+
+/** Closed, it stays as a slim strip of icons, so she can always see where to open it again. On a computer, on every page but Home, which shows the same places as cards. */
+function SideMenu({ isOpen, onToggle }: { isOpen: boolean; onToggle: () => void }) {
   return (
-    <nav className="side" aria-label="All pages">
-      {MENU.map((group) => (
-        <div key={group.name} style={{ flexGrow: group.places.length }}>
-          <p>{group.name}</p>
-          {group.places.map((p) => <NavLink key={p.to} to={p.to}><span className="tile-icon"><Icon name={p.icon} /></span>{p.name}</NavLink>)}
-        </div>
-      ))}
+    <nav className={isOpen ? 'side' : 'side is-small'} aria-label="All pages">
+      <button className="side-button" aria-label={isOpen ? 'Close this menu' : 'Open the menu'} aria-expanded={isOpen} onClick={onToggle}>
+        <Icon name="menu" />{!isOpen && 'Menu'}
+      </button>
+      <MenuLinks isSmall={!isOpen} />
+    </nav>
+  )
+}
+
+/** The same menu on a phone or tablet. It slides over the page, and the browser closes it on Escape or a press outside. */
+function PhoneMenu() {
+  const menu = useRef<HTMLElement>(null)
+  return (
+    <nav className="side phone-side" id="phone-menu" popover="auto" ref={menu} aria-label="Menu">
+      <button className="side-button" aria-label="Close this menu" popoverTarget="phone-menu" popoverTargetAction="hide"><Icon name="menu" /></button>
+      <MenuLinks onPick={() => menu.current?.hidePopover?.()} />
     </nav>
   )
 }
@@ -79,6 +97,7 @@ function Logo() {
 function Header() {
   return (
     <header className="top">
+      <button className="menu-button" popoverTarget="phone-menu"><Icon name="menu" />Menu</button>
       <Link to="/dashboard" aria-label="MedEase, go home"><Logo /></Link>
       <nav aria-label="Main">
         {PAGES.map((page) => <NavLink key={page.to} to={page.to}>{page.name}</NavLink>)}
@@ -91,8 +110,8 @@ function Header() {
 
 const FOOTER = [
   { name: 'My health', links: [['/medicines', 'My medicines'], ['/papers', 'My papers'], ['/results', 'My results'], ['/card', 'My health card']] },
-  { name: 'About me', links: [['/today', 'How are you today?'], ['/history', 'My history'], ['/letter', 'Letter to my daughter']] },
   { name: 'Help', links: [['/ask', 'Ask a question'], ['/visit', 'My next visit'], ['/visit/sheet', 'Page for my doctor'], ['/sign-out', 'Sign out']] },
+  { name: 'About me', links: [['/today', 'How are you today?'], ['/history', 'My history'], ['/letter', 'Letter to my daughter']] },
 ]
 
 // Before sign-in: parts of the opening page, and nothing from her records.
@@ -144,6 +163,8 @@ export function App() {
   // Kept as the page visit it was opened on, so pressing a link in the helper shows the new page.
   const [helperAt, setHelperAt] = useState('')
   const closeHelper = useCallback(() => setHelperAt(''), [])
+  // shortcut: opening or reloading the app shows the side menu again, save the choice if she closes it every time.
+  const [isMenuOpen, setIsMenuOpen] = useState(true)
   const chat = useChatState()
   const location = useLocation()
   const { pathname, hash } = location
@@ -189,7 +210,8 @@ export function App() {
     <ChatContext value={chat}>
       <a className="skip" href="#content">Skip to the page</a>
       <Header />
-      {pathname !== '/dashboard' && <SideMenu />}
+      <PhoneMenu />
+      {pathname !== '/dashboard' && <SideMenu isOpen={isMenuOpen} onToggle={() => setIsMenuOpen(!isMenuOpen)} />}
       <main id="content" tabIndex={-1} className="page">
         <Routes>
           <Route path="/today" element={<CheckInPage />} />

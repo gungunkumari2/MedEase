@@ -61,7 +61,7 @@ export function LandingPage({ onSignIn }: { onSignIn: (to: string) => void }) {
   return (
     <>
       <SignIn onSignIn={onSignIn} />
-      <Link className="more" to="/#more">Scroll to explore <Icon name="arrow" /></Link>
+      <Link className="explore" to="/#more">Scroll to explore <Icon name="arrow" /></Link>
 
       <section id="more">
         <div className="stats">

@@ -1,6 +1,9 @@
+from datetime import date
+
 import pytest
 
 from app.checkin.service import SYMPTOMS
+from app.core import config
 from app.core.config import DOCUMENTS_DIR
 from app.documents.pdf import flat, parse_pdf
 from tests.test_story import sources
@@ -117,3 +120,9 @@ def test_the_health_card_keeps_papers_and_her_own_words_apart(client):
     for s in sources(card):
         page = flat(parse_pdf((DOCUMENTS_DIR / names[s["document_id"]]).read_bytes()).text)
         assert flat(s["quote"]) in page
+
+
+def test_today_is_the_real_date_unless_it_is_fixed(monkeypatch):
+    assert config.today() == date(2026, 12, 28)
+    monkeypatch.setattr(config, "FIXED_TODAY", "")
+    assert config.today() == date.today()

@@ -135,6 +135,10 @@ test('she can move between every screen', async () => {
     fireEvent.click(menu.getByRole('link', { name: tab }))
     expect(await screen.findByRole('heading', { name: heading, level: 1 })).toBeInTheDocument()
   }
+  // On a phone, the button beside the logo opens the same places, also on Home.
+  const phoneMenu = document.getElementById('phone-menu')!
+  expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('popovertarget', 'phone-menu')
+  expect(within(phoneMenu).getAllByRole('link', { hidden: true })).toHaveLength(8)
   // Home has the cards, so no side menu. Every other page has it, and it shows where she is.
   expect(screen.queryByRole('navigation', { name: 'All pages' })).toBeNull()
   fireEvent.click(menu.getByRole('link', { name: 'Papers' }))
@@ -143,6 +147,13 @@ test('she can move between every screen', async () => {
   fireEvent.click(side.getByRole('link', { name: 'My results' }))
   expect(await screen.findByRole('heading', { name: 'My results this year', level: 1 })).toBeInTheDocument()
   expect(side.getByRole('link', { current: 'page' })).toHaveTextContent('My results')
+  // Closed, the side menu stays as a slim strip with every place on it, on other pages too, until she opens it again.
+  fireEvent.click(side.getByRole('button', { name: 'Close this menu' }))
+  fireEvent.click(side.getByRole('link', { name: 'My papers' }))
+  expect(await screen.findByRole('heading', { name: 'My papers', level: 1 })).toBeInTheDocument()
+  expect(side.getByRole('button', { name: 'Open the menu' })).toHaveTextContent('Menu')
+  fireEvent.click(side.getByRole('button', { name: 'Open the menu' }))
+  expect(side.getByRole('button', { name: 'Close this menu' })).toBeInTheDocument()
   // Going back opens the page she came from, not always the same one.
   fireEvent.click(menu.getByRole('link', { name: 'Papers' }))
   fireEvent.click(menu.getByRole('link', { name: 'Ask' }))

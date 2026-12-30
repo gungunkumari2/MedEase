@@ -18,10 +18,13 @@ if [ "${1:-}" = "--phone" ]; then
   echo "On your phone, open http://$address:8000"
 fi
 
-if ! curl -s -o /dev/null http://127.0.0.1:11434; then
+if curl -s -o /dev/null http://127.0.0.1:11434; then
+  echo "Using the Ollama that is already running. To keep it from going online, quit it and run this again."
+else
   echo "Starting the local AI..."
+  # NO_CLOUD: without it, Ollama asks ollama.com for a list of models at every start.
   # The last two settings lower the memory it needs.
-  OLLAMA_HOST=127.0.0.1:11434 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 \
+  OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 \
     ollama serve >/dev/null 2>&1 &
   trap 'kill $! 2>/dev/null' EXIT
 fi
