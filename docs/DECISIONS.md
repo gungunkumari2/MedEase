@@ -32,22 +32,11 @@
 ## What did not work
 
 - **Trusting the AI to follow rules.** It called the lab's normal range "your target". Better prompts
-  helped a little. Moving those answers into code fixed it.
+helped a little. Moving those answers into code fixed it.
 - **Asking the AI for exact values.** Forced into a fixed format, it garbled names ("atorv:statin").
 - **Our first scoring program.** It passed wrong answers and failed right ones, so we read answers
-  ourselves.
+ourselves.
 - **Combined search.** Planned, then dropped after testing.
 - **Changing the embedding model** broke Ask on existing data. Browser testing found it.
 - **A blank page after upload**, caused by a browser difference. All tests had passed. There is now a
-  test that moves through every page.
-
-## Design
-
-The look follows the style of the [Medefy template](https://medefy.framer.website/), as requested by
-the project owner: colours, font sizes, rounded cards and page structure. The opening page has the sign-in and explains the app. Her home page comes next. The code, text and artwork
-here are our own, and none of its files are used.
-
-Movement follows it too: parts slide in each time they come into view, cards fan out, a paragraph darkens as she scrolls, and
-button labels roll up. Two choices differ. Working pages move much less, so she does not wait, and cards
-that can be pressed lift a little (Medefy's cards do nothing). If a device is set to reduce motion, all of
-it is off.
+test that moves through every page.
