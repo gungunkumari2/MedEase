@@ -43,6 +43,6 @@ Saved data is not encrypted by the app.
 `gemma3:4b` for pictures of strips, which needs 2.3 GB more while it reads one.
 
 **AI tools used.** I used Claude Code (Anthropic) to plan, write and test most of the code and
-documents, working from my choices on the idea, technology, features and design. The visual style
-follows the Medefy website template; the code, text and artwork are original to this project. Building
-used the internet; running MedEase does not.
+documents, and Cursor to set up the AI coding rules and tidy the Git history, working from my choices
+on the idea, technology, features and design. The visual style follows the Medefy website template; the
+code, text and artwork are original to this project. Building used the internet; running MedEase does not.

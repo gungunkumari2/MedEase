@@ -205,6 +205,7 @@ Text inside a PDF is treated as information, never as instructions to the AI.
 | File | Purpose |
 |---|---|
 | `README.md` | Setup and running, written from commands we have actually run |
+| `.cursor/rules/medease.mdc` | Coding rules for this repo, adapted from your React and Django standard |
 | `docs/ARCHITECTURE.md` | Final structure, tables and API |
 | `docs/DECISIONS.md` | Each choice, its alternatives, and what did not work |
 | `docs/AI.md` | RAG, prompts, checks and measured test results |
