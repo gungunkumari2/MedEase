@@ -209,6 +209,26 @@ test('when the facts come from different places, each card says its own', async 
   await waitFor(() => expect(screen.getAllByText('From your documents')).toHaveLength(2))
 })
 
+test('a check-in page left open overnight starts again on the new day', async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 30, 22) })
+  try {
+    sessionStorage.setItem('medease-signed-in', 'yes')
+    vi.stubGlobal('fetch', (url: string) => {
+      const today = `2026-12-${new Date().getDate()}`
+      return reply(200, url.endsWith('/checkins') ? { today, days: [today], notices: [], symptoms: [], check_ins: [{ day: '2026-12-30', feeling: 'good', sweet_tea: 1, walk_minutes: null, symptoms: [], bp_high: null, bp_low: null, note: '' }] } : [])
+    })
+    render(<MemoryRouter initialEntries={['/today']}><App /></MemoryRouter>)
+    expect(await screen.findByRole('heading', { name: 'Today, Wednesday 30 December' })).toBeInTheDocument()
+    expect(screen.getByText('1 cup')).toBeInTheDocument()
+    vi.setSystemTime(new Date(2026, 11, 31, 8))
+    fireEvent(document, new Event('visibilitychange'))
+    expect(await screen.findByRole('heading', { name: 'Today, Thursday 31 December' })).toBeInTheDocument()
+    expect(screen.queryByText('1 cup')).toBeNull()
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
 test('if loading fails, the home page does not look like empty records', async () => {
   vi.stubGlobal('fetch', () => reply(500, null))
   show(<DashboardPage />)

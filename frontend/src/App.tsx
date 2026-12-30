@@ -24,6 +24,7 @@ import { Icon, type IconName } from './shared/Icon'
 import { PLACES } from './shared/places'
 import { Roll } from './shared/Roll'
 import { SignOut } from './SignIn'
+import { useDay } from './useDay'
 import { useSignIn } from './useSignIn'
 
 // The menu at the top, the same on every page and the same as the bar on a phone.
@@ -170,6 +171,7 @@ export function App() {
   const { pathname, hash } = location
   const isHelperOpen = helperAt === location.key
   const navigate = useNavigate()
+  const day = useDay()
   const [isSignedIn, rememberSignIn] = useSignIn()
   const signIn = (to: string) => {
     rememberSignIn(true)
@@ -214,17 +216,18 @@ export function App() {
       {pathname !== '/dashboard' && <SideMenu isOpen={isMenuOpen} onToggle={() => setIsMenuOpen(!isMenuOpen)} />}
       <main id="content" tabIndex={-1} className="page">
         <Routes>
-          <Route path="/today" element={<CheckInPage />} />
+          {/* On a new day these three start again, so yesterday is never shown, or saved over, as today. */}
+          <Route path="/today" element={<CheckInPage key={day} />} />
           <Route path="/card" element={<CardPage />} />
           <Route path="/letter" element={<LetterPage />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/dashboard" element={<DashboardPage key={day} />} />
           <Route path="/medicines" element={<StripsPage />} />
           <Route path="/ask" element={<AskPage />} />
           <Route path="/papers" element={<DocumentsPage />} />
           <Route path="/papers/:id" element={<DocumentPage key={pathname} />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/visit" element={<VisitPage />} />
-          <Route path="/visit/sheet" element={<DoctorPage />} />
+          <Route path="/visit/sheet" element={<DoctorPage key={day} />} />
           <Route path="/results" element={<ResultsPage />} />
           <Route path="/sign-out" element={<SignOut onSignOut={signOut} />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

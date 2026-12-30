@@ -9,7 +9,8 @@ DOCUMENTS_DIR = ROOT / "mayas-documents"
 FRONTEND_DIST = ROOT / "frontend" / "dist"
 DATA_DIR = Path(os.getenv("PORTAL_DATA_DIR", ROOT / "data"))
 
-FIXED_TODAY = os.getenv("PORTAL_TODAY", "")
+# Read at the start, so a date written wrongly stops the app at once.
+FIXED_TODAY = date.fromisoformat(day) if (day := os.getenv("PORTAL_TODAY")) else None
 PATIENT_NAME = "Maya Example"
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
@@ -26,4 +27,4 @@ MAX_UPLOAD_PAGES = 30
 
 def today() -> date:
     """The real date, asked each time so it changes at midnight. PORTAL_TODAY can fix it."""
-    return date.fromisoformat(FIXED_TODAY) if FIXED_TODAY else date.today()
+    return FIXED_TODAY or date.today()

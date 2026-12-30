@@ -124,5 +124,5 @@ def test_the_health_card_keeps_papers_and_her_own_words_apart(client):
 
 def test_today_is_the_real_date_unless_it_is_fixed(monkeypatch):
     assert config.today() == date(2026, 12, 28)
-    monkeypatch.setattr(config, "FIXED_TODAY", "")
+    monkeypatch.setattr(config, "FIXED_TODAY", None)
     assert config.today() == date.today()

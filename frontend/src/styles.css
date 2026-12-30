@@ -836,7 +836,8 @@ footer :focus-visible { outline-color: #d6e255; }
   footer { margin-bottom: 10px; padding: 4rem 3rem 1.75rem; }
   .credit { padding-right: 5rem; } /* clear of the round chat button */
   :root { --h1: 4.75rem; --h2: 2.25rem; --stat: 1.875rem; --statement: 1.5rem; }
-  .bar, .menu-button, .phone-side:popover-open { display: none; }
+  .bar, .menu-button { display: none; }
+  .phone-side:popover-open { display: none; } /* on its own: an older browser skips a whole rule it cannot read */
   body:has(.side:not(.phone-side)) { --side: 17.25rem; } /* the menu and the gap after it */
   body:has(.side.is-small) { --side: 6rem; }
   .side:not(.phone-side) { position: fixed; z-index: 18; inset: 10px auto 10px 10px; display: flex; flex-direction: column; gap: 0.9rem; width: calc(var(--side) - 10px); padding: 1.25rem 0.75rem 0.75rem; overflow-y: auto; background: var(--paper); border-radius: var(--round); box-shadow: 0 6px 24px rgb(0 29 53 / 0.08); }
