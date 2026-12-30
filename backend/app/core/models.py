@@ -33,6 +33,11 @@ class Document(SQLModel, table=True):
     added_by_maya: bool = False
     explanation: str | None = None
 
+    @property
+    def origin(self) -> str:
+        """Said beside every fact: from her documents, or from a paper she added."""
+        return "added" if self.added_by_maya else "document"
+
 
 class Section(SQLModel, table=True):
     """A searchable passage: part of a document, or one of Maya's entries."""

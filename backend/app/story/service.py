@@ -17,9 +17,12 @@ RESULT_NAMES = {
 
 
 def quoted_line(document: Document, kind: str, text: str, quote: str) -> dict:
-    origin = "added" if document.added_by_maya else "document"
     paper = {"document_id": document.id, "title": document.title, "date": document.date}
-    return {"kind": kind, "text": text, "source": paper | {"quote": quote, "origin": origin}}
+    return {
+        "kind": kind,
+        "text": text,
+        "source": paper | {"quote": quote, "origin": document.origin},
+    }
 
 
 def supplied_paper(session: Session, filename: str) -> Document:

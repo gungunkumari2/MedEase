@@ -52,7 +52,7 @@ Test results are in [AI.md](AI.md).
 (`SignIn.tsx`: a welcome step, not security) and explains the app below it (no health facts, as it opens before the PIN).
 Signing in opens her home page, `/dashboard`, which leads to `/medicines`, `/ask`, `/papers`,
 `/results`, `/history`, `/visit`, `/visit/sheet` (a page to print for her doctor), `/today`, `/letter` and `/card`.
-On a computer the same places (`src/shared/places.ts`) are also in a menu at the left of every page but Home. The chat helper
+On a computer the same places (`src/shared/places.ts`) are also in a menu at the left of every page but Home. On a phone or tablet, a Menu button at the top opens it. The chat helper
 opens over any page; it and `/ask` share one conversation, kept in memory only. One stylesheet, `styles.css`, covers phone, tablet
 (from 42rem) and desktop (from 1000px; the header changes at 1140px and stays in view while scrolling). Sizes are in rem, set once on `html`;
 every page opens with the same `PageHead` banner. The Inter font (an npm package) and all pictures are bundled.
@@ -69,6 +69,7 @@ Confirmed events are replayed in date order.
 | started, changed | Sets the current dose |
 | continued | Adds supporting evidence. A different dose, or a medicine that was stopped, counts as a new instruction |
 | stopped | Marks it stopped |
+| a pause ("hold for 3 days") | Not read as a fact, because the list has no word for it |
 | course | Finishes after its number of days |
 | reported (by the patient) | Changes nothing; shown as a disagreement if the dose differs |
 

@@ -7,7 +7,7 @@ import pytest
 from sqlmodel import select
 
 from app.ask import ollama
-from app.core.models import Appointment, Document
+from app.core.models import Appointment, Document, MedicineEvent, Section
 from app.documents import service
 from app.documents.extract import read_medicines, read_results
 from app.documents.pdf import _parse_date, parse_pdf
@@ -238,3 +238,58 @@ def test_the_same_file_sent_twice_at_once_is_a_duplicate(client):
     with ThreadPoolExecutor(2) as pool:
         replies = [f.result() for f in [pool.submit(upload, client) for _ in range(2)]]
     assert sorted(r.status_code for r in replies) == [201, 409]
+
+
+@pytest.mark.parametrize(
+    ("line", "action"),
+    [
+        ("Losartan: hold for 3 days.", None),
+        ("Stop losartan for 2 days before the scan, then restart.", None),
+        ("Do not take losartan 50 mg for five days.", None),
+        ("Losartan stopped because of dizziness for 3 days.", "stopped"),
+        ("Losartan 50 mg for 5 days, then stop.", "course"),
+    ],
+)
+def test_a_pause_is_not_a_finished_course(line, action):
+    facts = read_medicines([("Plan", line)], ["losartan"])
+    assert [f["action"] for f in facts] == ([action] if action else [])
+
+
+def test_allergy_words_count_only_from_accepted_papers_and_none_is_not_an_allergy(client, session):
+    def paper(day, allergies, confirmed):
+        document = Document(
+            title="Note", date=day, filename=str(day), sha256=str(day), added_by_maya=True
+        )
+        session.add(document)
+        session.flush()
+        session.add(Section(document_id=document.id, heading="Allergies", text=allergies))
+        session.add(
+            MedicineEvent(
+                document_id=document.id,
+                quote="Continue cetirizine",
+                confirmed=confirmed,
+                medicine="Cetirizine",
+                action="continued",
+                date=day,
+            )
+        )
+        session.commit()
+
+    def warnings():
+        return " ".join(d["message"] for d in client.get("/api/v1/history/differences").json())
+
+    def shown():
+        return [a["quote"] for a in client.get("/api/v1/visit").json()["allergies"]]
+
+    client.post("/api/v1/history", json={"category": "allergy", "title": "Peanut"})
+    paper(date(2026, 12, 1), "Peanut.", confirmed=False)
+    assert "Peanut" in warnings()
+    paper(date(2026, 12, 2), "No known drug allergies.", confirmed=True)
+    assert shown() == ["Penicillin (skin rash)."]
+    paper(date(2026, 12, 3), "No food allergies. Aspirin.", confirmed=True)
+    assert "No food allergies. Aspirin." in shown()
+
+    # A paper that gives no dose is not "a different dose".
+    strip = {"category": "medicine", "title": "Cetirizine", "strength_mg": 10}
+    client.post("/api/v1/history", json=strip)
+    assert client.get("/api/v1/medicines/strips").json()[0]["verdict"] == "no_dose"

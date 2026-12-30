@@ -21,6 +21,7 @@ class Verdict(StrEnum):
     STOPPED = "stopped"
     FINISHED = "finished"
     NEEDS_STRENGTH = "needs_strength"
+    NO_DOSE = "no_dose"  # a paper names it, and gives no dose to compare
     SIMILAR_NAME = "similar_name"
     NOT_FOUND = "not_found"
 
@@ -108,6 +109,8 @@ def check_strip(
         return Verdict.STOPPED, state
     if state.status is Status.FINISHED:
         return Verdict.FINISHED, state
+    if state.dose_mg is None:
+        return Verdict.NO_DOSE, state
     if strength_mg is None:
         return Verdict.NEEDS_STRENGTH, state
     if strength_mg == state.dose_mg:

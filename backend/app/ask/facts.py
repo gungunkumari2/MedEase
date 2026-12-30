@@ -229,7 +229,7 @@ def hospital_answer(session: Session, question: str) -> Settled | None:
         "title": paper.title,
         "date": paper.date,
         "quote": words,
-        "origin": "added" if paper.added_by_maya else "document",
+        "origin": paper.origin,
     }
     return text, [section_source]
 

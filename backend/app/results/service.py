@@ -43,5 +43,5 @@ def latest_assessment(session: Session, about: re.Pattern | None = None) -> dict
         "date": document.date,
         "document_id": document.id,
         "title": document.title,
-        "origin": "added" if document.added_by_maya else "document",
+        "origin": document.origin,
     }

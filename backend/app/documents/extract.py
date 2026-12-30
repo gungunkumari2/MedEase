@@ -24,6 +24,13 @@ TIMING = re.compile(
     re.I,
 )
 DAYS = re.compile(r"\bfor (\d+) days\b", re.I)
+# "Hold for 3 days" is a pause, not a short course. The list has no word for it, so it is left out.
+PAUSE = re.compile(
+    r"\b(?:hold|held|paus\w+|withh[eo]ld|skip\w*|omit\w*|suspend\w*|stop\w*|"
+    r"(?:do not|don['’]t) (?:take|use))\b(?:\s+[\w-]+){0,2}?(?:\s+[\d.,]+\s*mg)?"
+    r"\s+for\s+(?:\w+\s+){1,2}(?:days?|weeks?|months?)\b",
+    re.I,
+)
 ACTIONS = [
     (Action.STARTED, re.compile(r"(?<!not )\b(?:started again|restart(?:ed)?)\b.*\d\s*mg\b", re.I)),
     (
@@ -99,6 +106,8 @@ def _action(text: str) -> Action | None:
 
 
 def _instruction(heading: str, line: str, part: str) -> dict | None:
+    if PAUSE.search(part):
+        return None
     new = NEW_DOSE.search(part)
     now = part[new.start() :] if new else part  # after "to", so an old dose is left behind
     dose, often = new or DOSE.search(part), HOW_OFTEN.search(now)
@@ -110,7 +119,7 @@ def _instruction(heading: str, line: str, part: str) -> dict | None:
         action = _action(line)
     if "told by the patient" in heading.lower():
         action = Action.REPORTED
-    elif days:
+    elif days and _action(first) is not Action.STOPPED:
         action = Action.COURSE
     elif action is None and dose:
         action = (

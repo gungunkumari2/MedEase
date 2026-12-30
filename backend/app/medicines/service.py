@@ -19,6 +19,10 @@ MESSAGES = {
     Verdict.STOPPED: "Your records say this medicine was stopped.",
     Verdict.FINISHED: "Your records say this was a short course, and it has ended.",
     Verdict.NEEDS_STRENGTH: "Your records name this medicine. Add the strength (mg) to compare it.",
+    Verdict.NO_DOSE: (
+        "Your records name this medicine, but give no dose, so I can't compare the strength. "
+        "Ask your pharmacist or doctor before using this strip."
+    ),
     Verdict.SIMILAR_NAME: "I can't find this exact name. Did you mean {medicine}?",
     Verdict.NOT_FOUND: (
         "I can't find this in your records. It may be a brand name, so look for a "
@@ -56,7 +60,7 @@ def source(session: Session, fact) -> dict:
         "title": document.title,
         "date": document.date,
         "quote": fact.quote,
-        "origin": "added" if document.added_by_maya else "document",
+        "origin": document.origin,
     }
 
 
@@ -118,7 +122,7 @@ def by_paper(session: Session) -> list[dict]:
                 "document_id": paper.id,
                 "title": paper.title,
                 "date": paper.date,
-                "origin": "added" if paper.added_by_maya else "document",
+                "origin": paper.origin,
                 "medicines": [
                     e.model_dump(include={"medicine", "action", "dose_mg", "how_often", "timing"})
                     for e in events

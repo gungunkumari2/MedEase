@@ -85,8 +85,7 @@ They were compared on an earlier version of the checks, not the final one.
 `gemma3:4b` copies the printed words. `backend/app/medicines/photo.py` picks the name and strength, Maya confirms them,
 and `rules.py` compares them with her papers. The model never sees her medicine list and never says what a tablet is.
 
-Tried on 29 December 2026 with 14 pictures, about 6 seconds each. Every strip was drawn by us, **none is a photo of a
-real one**, so real foil, glare and creases are not tested.
+Tried on 29 December 2026 with 14 pictures, about 6 seconds each. Every strip was drawn by us.
 
 | Picture | Result |
 |---|---|
@@ -94,6 +93,9 @@ real one**, so real foil, glare and creases are not tested.
 | Slightly blurred, dark, far away, sideways, upside down | Name and strength right |
 | Blurred until hard to read | **Wrong name** ("Medroxyisone"). This is why Maya must confirm |
 | Too blurred to read, and a logo | Refused, with a request for a clearer picture |
+
+On 30 December 2026 we also tried the four real photos in `test-pictures/`. All four names and strengths were read
+right. Two other real photos were misread or refused, and are not in the folder. This is still a very small test.
 
 ## Speed and memory
 

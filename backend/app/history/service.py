@@ -8,6 +8,13 @@ from app.core.errors import PortalError
 from app.core.models import Category, Document, HistoryEntry, Section
 from app.results.service import is_trusted
 
+# "No known drug allergies" is not an allergy. "No food allergies. Penicillin" is still shown.
+NO_ALLERGY = re.compile(
+    r"(?:none|nil|nkd?a|no)(?:\s+(?:none|known|recorded|reported|drug|food|medicines?|medications?|"
+    r"allerg(?:y|ies)|or|and|to))*",
+    re.I,
+)
+
 
 def list_entries(session: Session) -> list[HistoryEntry]:
     return list(session.exec(select(HistoryEntry).order_by(HistoryEntry.id)))
@@ -44,20 +51,24 @@ def recorded_allergies(session: Session) -> list[dict]:
     found: dict[str, dict] = {}
     for section, paper in rows:
         words = section.text.strip().rstrip(".").lower()
+        if NO_ALLERGY.fullmatch(words):
+            continue
         if words not in found and not any(words in other for other in texts - {words}):
             found[words] = {
                 "document_id": paper.id,
                 "title": paper.title,
                 "date": paper.date,
                 "quote": section.text.strip(),
-                "origin": "added" if paper.added_by_maya else "document",
+                "origin": paper.origin,
             }
     return list(found.values())
 
 
 def differences(session: Session) -> list[dict]:
     """Where the allergy she entered and the allergy in her papers do not match."""
-    papers = session.exec(select(Section).where(Section.heading == "Allergies")).all()
+    papers = session.exec(
+        select(Section).join(Document).where(Section.heading == "Allergies", is_trusted())
+    ).all()
     recorded = " ".join(p.text.lower() for p in papers)
     entered = [e for e in list_entries(session) if e.category is Category.ALLERGY]
     found = [
